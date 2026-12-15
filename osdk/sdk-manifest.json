@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-731-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco7313",
+  "ontologySha256": "84fcfdf1d4c33875e887a8c0fb305f08c05e941dea99f9e194c3ed9ea944979a",
+  "ontologyMetadataSha256": "551ab4072b33c5c0de6722dfd95bcc091e9065aa8981e541ea9260bc0c6a0f81",
+  "sdkTreeSha256": "d8fcda7b1c36e2a02aa51db8e4c34f08a6118edfdfc9fbd928a769665258fc75",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "496f000425bc3947ee188ee3024fe478fca8918ecb91cc96917591d9f904f445"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "cccc4590192a860a74e4e1496dcde07dc0ea8b9a19c1b8c0657222f6850fdacd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0275166dc00200a23f4174b628c678344d0c2e2ae0911b2f7fe3a89571431170"
+    },
+    {
+      "path": "sdk/ontology/actions/assignCrewToTask.ts",
+      "sha256": "9cc48bd6c06c55e252a4f480f2a37506e92245e355f5920b189657da88ee9b13"
+    },
+    {
+      "path": "sdk/ontology/actions/auditInventoryCustody.ts",
+      "sha256": "b3117511b58b4c661d2391402972bbfd3282428f7695c584fd0f520243c4ef1f"
+    },
+    {
+      "path": "sdk/ontology/actions/completeWorkshopTask.ts",
+      "sha256": "9127921985f05c2203b4ad4b630bf2071ce95c6497eaf50714ee7f71cee528be"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchLogisticsShipment.ts",
+      "sha256": "b849ccddfa49a1771ebd77ab1c744f276c2062266f9e566d6bac69d90ed4bf5f"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateCoordinationDecision.ts",
+      "sha256": "acc7909abb9baabef0cd4e70bd7cd57498b3d69ce53944696090df941338289d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "473a5e58bd5817c6bb27445aef43a7eaf41c13fd783189fa37d6830597f33e38"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "45f73eae4360b99ec8a95a67b3cef0e7917d14889bde467bf1d6ec36df59bb1f"
+    },
+    {
+      "path": "sdk/ontology/objects/CoordinationDecision.ts",
+      "sha256": "3036825f3c34dd9c2146eaf2099550404c891ff2874c9e7f5177ee3cdba514e5"
+    },
+    {
+      "path": "sdk/ontology/objects/LogisticsShipment.ts",
+      "sha256": "8de8528c0afed7c15f5713f0327ba827a77faae20b18cd8660dec94e2bc07df4"
+    },
+    {
+      "path": "sdk/ontology/objects/PreciousMetalInventory.ts",
+      "sha256": "1b1c0ece00d655a7c2054b8ac5eaf1476bfce2587e1929b024c9847a286b2903"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkshopCrewMember.ts",
+      "sha256": "494ea15e8bb283b82f5b49fca3d08b207147fb349bbe1cdf4a957d4830126148"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkshopTask.ts",
+      "sha256": "4520ca3b288718ab9bbf7c35f169b6eee3db277bb2f0940368415f617930716c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

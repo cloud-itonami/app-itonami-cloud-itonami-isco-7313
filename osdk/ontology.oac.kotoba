@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7313
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.jewelleryworkshopcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7313")
+  (:iri-base "https://itonami.cloud/ns/jewellery-workshop-coordination#")
+
+  (class :jewellery-workshop-coordination/WorkshopCrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:jewellery-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :jewellery-workshop-coordination/entityId)
+    (:required [:jewellery-workshop-coordination/entityId :jewellery-workshop-coordination/crewName :jewellery-workshop-coordination/iscoOccupationCode :jewellery-workshop-coordination/certificationLevel :jewellery-workshop-coordination/activeStatus :jewellery-workshop-coordination/lastUpdated])
+    (:invariant "Every crew member must hold a valid certification level and be linked to at least one active workshop task.")
+    (:meaning "Represents the collective of ISCO-08 7313 workers operating under the workshop coordination actor."))
+
+  (class :jewellery-workshop-coordination/WorkshopTask
+    (:extends [:kotoba/Resource])
+    (:implements [:jewellery-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :jewellery-workshop-coordination/entityId)
+    (:required [:jewellery-workshop-coordination/entityId :jewellery-workshop-coordination/taskDescription :jewellery-workshop-coordination/estimatedDurationMinutes :jewellery-workshop-coordination/priorityTier :jewellery-workshop-coordination/completionStatus])
+    (:invariant "Custody chain integrity must remain unbroken; any gap triggers automatic escalation to the governor.")
+    (:meaning "Tracks the chain of custody for precious metal materials from intake through production to shipment."))
+
+  (class :jewellery-workshop-coordination/PreciousMetalInventory
+    (:extends [:kotoba/Resource])
+    (:implements [:jewellery-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :jewellery-workshop-coordination/entityId)
+    (:required [:jewellery-workshop-coordination/entityId :jewellery-workshop-coordination/metalType :jewellery-workshop-coordination/purityKarats :jewellery-workshop-coordination/weightGrams :jewellery-workshop-coordination/custodyChainIntact :jewellery-workshop-coordination/lastAuditTimestamp])
+    (:invariant "No decision may be committed without passing through the governor gate; escalation is mandatory when approval is required.")
+    (:meaning "Encapsulates the governor-gated approval logic that mediates between the advise and commit phases of the state graph."))
+
+  (class :jewellery-workshop-coordination/CoordinationDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:jewellery-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :jewellery-workshop-coordination/entityId)
+    (:required [:jewellery-workshop-coordination/entityId :jewellery-workshop-coordination/decisionRationale :jewellery-workshop-coordination/governorApprovalRequired :jewellery-workshop-coordination/escalationLevel :jewellery-workshop-coordination/decisionTimestamp :jewellery-workshop-coordination/commitStatus])
+    (:invariant "A task cannot be marked complete unless all assigned crew members have confirmed execution and inventory reconciliation has passed.")
+    (:meaning "Models the full lifecycle of a workshop task from creation through assignment, execution, and completion."))
+
+  (class :jewellery-workshop-coordination/LogisticsShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:jewellery-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :jewellery-workshop-coordination/entityId)
+    (:required [:jewellery-workshop-coordination/entityId :jewellery-workshop-coordination/shipmentDestination :jewellery-workshop-coordination/totalWeightGrams :jewellery-workshop-coordination/insuranceCoverageActive :jewellery-workshop-coordination/dispatchedAt :jewellery-workshop-coordination/deliveryConfirmed])
+    (:invariant "Shipment weight must match the sum of contained inventory records within a 0.5% tolerance; discrepancies block dispatch.")
+    (:meaning "Ensures that shipments maintain weight, insurance, and custody consistency throughout transit."))
+
+  (relation :jewellery-workshop-coordination/crewAssignedToTask
+    (:from :jewellery-workshop-coordination/WorkshopCrewMember)
+    (:to :jewellery-workshop-coordination/WorkshopTask)
+    (:foreign-key :jewellery-workshop-coordination/entityId))
+
+  (relation :jewellery-workshop-coordination/taskConsumesInventory
+    (:from :jewellery-workshop-coordination/WorkshopTask)
+    (:to :jewellery-workshop-coordination/PreciousMetalInventory)
+    (:foreign-key :jewellery-workshop-coordination/entityId))
+
+  (relation :jewellery-workshop-coordination/decisionGovernsTask
+    (:from :jewellery-workshop-coordination/CoordinationDecision)
+    (:to :jewellery-workshop-coordination/WorkshopTask)
+    (:foreign-key :jewellery-workshop-coordination/entityId))
+
+  (relation :jewellery-workshop-coordination/shipmentContainsInventory
+    (:from :jewellery-workshop-coordination/LogisticsShipment)
+    (:to :jewellery-workshop-coordination/PreciousMetalInventory)
+    (:foreign-key :jewellery-workshop-coordination/entityId))
+
+  (relation :jewellery-workshop-coordination/crewOperatesShipment
+    (:from :jewellery-workshop-coordination/WorkshopCrewMember)
+    (:to :jewellery-workshop-coordination/LogisticsShipment)
+    (:foreign-key :jewellery-workshop-coordination/entityId))
+
+  (action :jewellery-workshop-coordination/assign-crew-to-task
+    (:target :jewellery-workshop-coordination/WorkshopTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a qualified workshop crew member to a specific task, validating certification level against task requirements."))
+
+  (action :jewellery-workshop-coordination/audit-inventory-custody
+    (:target :jewellery-workshop-coordination/PreciousMetalInventory)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Performs a physical audit of precious metal stock, updating the custody chain verification and last audit timestamp."))
+
+  (action :jewellery-workshop-coordination/escalate-coordination-decision
+    (:target :jewellery-workshop-coordination/CoordinationDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a governor-gated decision to a higher approval tier when automated governance cannot resolve it."))
+
+  (action :jewellery-workshop-coordination/dispatch-logistics-shipment
+    (:target :jewellery-workshop-coordination/LogisticsShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates the dispatch of a shipment, triggering insurance verification and custody chain handoff."))
+
+  (action :jewellery-workshop-coordination/complete-workshop-task
+    (:target :jewellery-workshop-coordination/WorkshopTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a workshop task as completed and triggers inventory reconciliation for consumed precious metals."))
+
+)
