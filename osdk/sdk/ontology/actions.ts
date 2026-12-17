@@ -1,5 +1,3 @@
-export { assignCrewToTask } from './actions/assignCrewToTask.js';
-export { auditInventoryCustody } from './actions/auditInventoryCustody.js';
-export { completeWorkshopTask } from './actions/completeWorkshopTask.js';
-export { dispatchLogisticsShipment } from './actions/dispatchLogisticsShipment.js';
-export { escalateCoordinationDecision } from './actions/escalateCoordinationDecision.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkshopTask } from './WorkshopTask.js';
-import type { LogisticsShipment } from './LogisticsShipment.js';
+import type { Isco7313SchemeEntry } from './Isco7313SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PreciousMetalInventory {
+export namespace Isco7313Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'custodyChainIntact'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastAuditTimestamp'
-    | 'metalType'
-    | 'purityKarats'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weightGrams';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly consumingTasks: $SingleLinkAccessor<WorkshopTask>;
-    readonly containingShipments: $SingleLinkAccessor<LogisticsShipment>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7313SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +52,9 @@ export namespace PreciousMetalInventory {
     /**
      *   property status: active
      *
-     *   display name: 'CustodyChainIntact'
-     */
-    readonly custodyChainIntact: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,21 +70,39 @@ export namespace PreciousMetalInventory {
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastAuditTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MetalType'
+     *   display name: 'ReceiptId'
      */
-    readonly metalType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PurityKarats'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly purityKarats: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,41 +118,41 @@ export namespace PreciousMetalInventory {
     /**
      *   property status: active
      *
-     *   display name: 'WeightGrams'
+     *   display name: 'VerifiedAt'
      */
-    readonly weightGrams: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PreciousMetalInventory, PreciousMetalInventory.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7313Receipt, Isco7313Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PreciousMetalInventory.Props = keyof PreciousMetalInventory.Props,
-  > = $Osdk.Instance<PreciousMetalInventory, OPTIONS, K>;
+    K extends keyof Isco7313Receipt.Props = keyof Isco7313Receipt.Props,
+  > = $Osdk.Instance<Isco7313Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PreciousMetalInventory.Props = keyof PreciousMetalInventory.Props,
+    K extends keyof Isco7313Receipt.Props = keyof Isco7313Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PreciousMetalInventory extends $ObjectTypeDefinition {
+export interface Isco7313Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PreciousMetalInventory';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7313Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PreciousMetalInventory.ObjectSet;
-    props: PreciousMetalInventory.Props;
-    linksType: PreciousMetalInventory.Links;
-    strictProps: PreciousMetalInventory.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PreciousMetalInventory';
-    description: 'An inventory entry tracking precious metal stock (gold, silver, platinum, etc.) within the workshop.';
-    displayName: 'Precious Metal Inventory Record';
+    objectSet: Isco7313Receipt.ObjectSet;
+    props: Isco7313Receipt.Props;
+    linksType: Isco7313Receipt.Links;
+    strictProps: Isco7313Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7313Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7313.';
+    displayName: 'ISCO-7313 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,24 @@ export interface PreciousMetalInventory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consumingTasks: $ObjectMetadata.Link<WorkshopTask, false>;
-      containingShipments: $ObjectMetadata.Link<LogisticsShipment, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco7313SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,21 +187,9 @@ export interface PreciousMetalInventory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CustodyChainIntact'
-       */
-      custodyChainIntact: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,21 +205,39 @@ export interface PreciousMetalInventory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      lastAuditTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MetalType'
+       *   display name: 'ReceiptId'
        */
-      metalType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PurityKarats'
+       *   display name: 'RepositoryAnchorId'
        */
-      purityKarats: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,25 +253,25 @@ export interface PreciousMetalInventory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WeightGrams'
+       *   display name: 'VerifiedAt'
        */
-      weightGrams: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PreciousMetalInventory';
+    rid: 'ri.Isco7313Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PreciousMetalInventory = {
+export const Isco7313Receipt = {
   type: 'object',
-  apiName: 'PreciousMetalInventory',
+  apiName: 'Isco7313Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PreciousMetalInventory',
+    rid: 'ri.Isco7313Receipt',
   },
-} satisfies PreciousMetalInventory & { internalDoNotUseMetadata: { rid: string } } as PreciousMetalInventory;
+} satisfies Isco7313Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7313Receipt;
